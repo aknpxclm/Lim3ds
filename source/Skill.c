@@ -80,9 +80,14 @@ u8 evadeDmg(Characters *EvadeCharac, Characters *AttackingCharac)
 }
 
 /// @brief Generates a seed
-void seedStart()
+int seedStart()
 {
-    srand(time(NULL));
+    if(time(NULL))
+    {
+        srand(time(NULL));
+        return 0;
+    }
+    return 1;
 }
 
 /// @brief Clamps sanity between 5 and 95, displayed as -45 to 45
@@ -106,7 +111,7 @@ int form_or_Select_Random_Skill(){
 
 /// @brief Rearranges the skill rank pool to make getting skills more random
 /// @param SkillList Pool of skill ranks that can be collected from
-void rearrange_SkillPool(u8 SkillList[])
+int rearrange_SkillPool(u8 SkillList[])
 {
     /*index 0 represents one value in SkillList
     index 1 represents another value 
@@ -120,6 +125,7 @@ void rearrange_SkillPool(u8 SkillList[])
         SkillList[j] = Swap[1];
         SkillList[Swap[2]] = Swap[0];
     }
+    return 0;
 }
 
 /// @brief Move skills down the selction area when a skill is used

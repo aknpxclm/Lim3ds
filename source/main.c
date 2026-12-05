@@ -12,6 +12,7 @@
 #include "LobbyRend.h"
 #include "Text.h"
 #include "CombatRen.h"
+#include "errcheck.h"
 
 #define NOTSELECTED 9U
 
@@ -33,8 +34,12 @@ C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
 C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
 C2D_Prepare();
 
-initMain_M();
-createTexBuf();
+Logger mainlog;
+
+loginit(&mainlog);
+
+setcheckflag(&mainlog, initMain_M(), menuspriteinit);
+setcheckflag(&mainlog, createTexBuf(), textbuffercreate);
 
 Characters Sinner[5];
 Characters Enemy[5];
@@ -157,8 +162,8 @@ touchPosition prevTouch = {0, 0};
 
 for(int z = 0; z < 3; z++) Time_T[z].InitialTimeMs = osGetTime();
 
-seedStart();
-rearrange_SkillPool(SkillList); //Moves the values in SkillList[] (L98) to a random position
+setcheckflag(&mainlog, seedStart(), seedstart);
+rearrange_SkillPool(SkillList); //Moves the values in SkillList (on Line 98) to a random position
 
 while(aptMainLoop()){
 

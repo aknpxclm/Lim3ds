@@ -1,6 +1,7 @@
 #include <3ds.h>
 #include <citro2d.h>
 #include <stdbool.h>
+#include <time.h>
 #include "Sinner_Enemy_defin.h"
 #include "CombatFunctions.h"
 #include "LoadCharac.h"
@@ -18,7 +19,7 @@ static char *LoadPath = NULL;
 static SkillInfo *SkillBuf = NULL;
 
 /// @brief Initialises the Menu sprites from a spritesheet and tints for the background
-void initMain_M()
+int initMain_M()
 {
     C2D_PlainImageTint(&DarkenBGtint, C2D_Color32f(0.0f, 0.0f, 0.0f, 1.0f), 0.425f);
 
@@ -40,6 +41,9 @@ void initMain_M()
 
     LoadPath = allocPathBuf();
     SkillBuf = skillInfoBuf();
+    if(LoadPath == NULL || SkillBuf == NULL) return 1;
+    
+    return 0;
 }
 
 /// @brief Draws the background of the menus

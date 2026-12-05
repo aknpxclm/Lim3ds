@@ -15,10 +15,12 @@
 static C2D_TextBuf dynamBuf;
 
 /// @brief Creates a text buffer
-void createTexBuf()
+int createTexBuf()
 {
     //Allocate memory for the buffer
     dynamBuf = C2D_TextBufNew(4096);
+    if(dynamBuf == NULL) return 1;
+    return 0;
 }
 
 /// @brief Renders the sinner health and sanity to the bottom screen

@@ -3,7 +3,7 @@
 #ifndef TEXT_H_
 #define TEXT_H_
 
-void createTexBuf();
+int createTexBuf();
 void sinnerTex(Characters Sinner[]);
 void enemyTex(u8 *BossOrRegular, Characters Enemy[]);
 void lobbyScrollingText(u8 MenuPos, u8 *MainSubPos, TimeRecorder *timeT);
