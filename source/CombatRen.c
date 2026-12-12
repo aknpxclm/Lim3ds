@@ -176,10 +176,10 @@ void getTotalFrames(CharSprites TotalFrames[], u8 AtkOrder[][2])
 /// @param SinnerPositions Contains positions to render idle sinners at
 void renderingCombat_S(TimeRecorder *Time_t, u16 *CurrentSinner, u8 *InCombatOrGFX, u8 AtkOrder[][2], float SinnerPositions[][2])
 {
-    static u8 FrameIndexSin[5] = {0};
-    static u8 FrameIndexEn[5] = {0};
+    u8 FrameIndexSin[5] = {0};
+    u8 FrameIndexEn[5] = {0};
 
-    if(SinnerSpr[0].Frame.Idle == 0) getTotalFrames(SinnerSpr, AtkOrder);
+    if(SinnerSpr[0].Frame.Idle == 0 || FrameIndexSin[0] == 0) getTotalFrames(SinnerSpr, AtkOrder);
 
     switch(*InCombatOrGFX)
     {
@@ -191,6 +191,7 @@ void renderingCombat_S(TimeRecorder *Time_t, u16 *CurrentSinner, u8 *InCombatOrG
             Time_t->ElapsedTimeMs -= GFXRefreshMs; //reset elapsed time
             //for(int i = 0; i < 5; i++)
             //{
+                C2D_SpriteSetPos(&SinnerSpr[0].CombatSpr[SinnerSpr[0].Idle[0] + FrameIndexSin[0]].spr, SinnerPositions[0][0], SinnerPositions[0][1]);
                 C2D_DrawSprite(&SinnerSpr[0].CombatSpr[SinnerSpr[0].Idle[0] + FrameIndexSin[0]].spr);
                 FrameIndexSin[0] = (FrameIndexSin[0] + 1) % SinnerSpr[*CurrentSinner].Frame.Idle;
             //}                
@@ -201,8 +202,9 @@ void renderingCombat_S(TimeRecorder *Time_t, u16 *CurrentSinner, u8 *InCombatOrG
         {
             //for(int j = 0; j < 5; j++)
             //{
-            C2D_DrawSprite(&SinnerSpr[0].CombatSpr[SinnerSpr[0].Idle[0] + FrameIndexSin[0]].spr);
-            //C2D_DrawSprite(&Sprites[... + IdleIndex[1]].spr);
+                C2D_DrawSprite(&SinnerSpr[0].CombatSpr[SinnerSpr[0].Idle[0] + FrameIndexSin[0]].spr);
+                //C2D_DrawSprite(&Sprites[... + IdleIndex[1]].spr);
+            //}
         }
         break;
 

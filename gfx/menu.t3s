@@ -1,5 +1,5 @@
 --atlas -f rgba5551 --border transparent -z auto
-LoadingScreen.png
-TopLobby.png
-BottomLobby.png
-BattleStage.png
+Menu/LoadingScreen.png
+Menu/TopLobby.png
+Menu/BottomLobby.png
+Menu/BattleStage.png

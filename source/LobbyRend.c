@@ -188,7 +188,7 @@ void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *Menu
 void freeMain_M()
 {
     C2D_SpriteSheetFree(menuSpriteSheet);
-    freeSkillFileInfo(LoadPath, SkillBuf);
+    if(LoadPath != NULL || SkillBuf != NULL) freeSkillFileInfo(LoadPath, SkillBuf);
 
     LoadPath = NULL;
     SkillBuf = NULL;

@@ -19,6 +19,7 @@ typedef struct
 }Logger;
 
 int loginit(Logger *mainlog);
+int logremove(Logger *mainlog);
 int setcheckflag(Logger *mainlog, int result, int n);
 int checkresults(Logger *mainlog, int n);
 
