@@ -17,8 +17,6 @@ static const u64 GFXRefreshMs = 33U/*ms*/; //refresh graphics 30 times a second 
 
 // bridge functions to separate spritesheets from rendering
 
-
-
 void addSinnersheets(u8 SinnerToloadOn, u8 SinnerSheetId)
 {
     loadSinnerSheet(SinnerToloadOn, SinnerSheetId, SinnerSpr);
@@ -33,7 +31,6 @@ void freeSheets(bool *BossOrRegular)
 {
     freeSpriteSheets_Combat(BossOrRegular, SinnerSpr, EnemySpr);
 }
-
 
 
 /// @brief Check if any sinner ids are the same, if there are any reject turnstart
@@ -125,22 +122,22 @@ void renderingCombat_S(TimeRecorder *Time_t, u16 *CurrentSinner, u8 *InCombatOrG
         if(Time_t->ElapsedTimeMs >= GFXRefreshMs)
         {
             Time_t->ElapsedTimeMs -= GFXRefreshMs; //reset elapsed time
-            //for(int i = 0; i < 5; i++)
-            //{
-                C2D_SpriteSetPos(&SinnerSpr[0].CombatSpr[SinnerSpr[0].Idle[0] + FrameIndexSin[0]].spr, SinnerPositions[0][0], SinnerPositions[0][1]);
+            for(int i = 0; i < 5; i++)
+            {
+                C2D_SpriteSetPos(&SinnerSpr[i].CombatSpr[SinnerSpr[i].Idle[0] + FrameIndexSin[i]].spr, SinnerPositions[i][0], SinnerPositions[i][1]);
                 C2D_DrawSprite(&SinnerSpr[0].CombatSpr[SinnerSpr[0].Idle[0] + FrameIndexSin[0]].spr);
-                FrameIndexSin[0] = (FrameIndexSin[0] + 1) % SinnerSpr[*CurrentSinner].Frame.Idle;
-            //}                
+                FrameIndexSin[i] = (FrameIndexSin[i] + 1) % SinnerSpr[i].Frame.Idle;
+            }                
             
             Time_t->InitialTimeMs = osGetTime(); //set new initial time
         }
         else
         {
-            //for(int j = 0; j < 5; j++)
-            //{
-                C2D_DrawSprite(&SinnerSpr[0].CombatSpr[SinnerSpr[0].Idle[0] + FrameIndexSin[0]].spr);
-                //C2D_DrawSprite(&Sprites[... + IdleIndex[1]].spr);
-            //}
+            for(int j = 0; j < 5; j++)
+            {
+                C2D_SpriteSetPos(&SinnerSpr[j].CombatSpr[SinnerSpr[j].Idle[0] + FrameIndexSin[j]].spr, SinnerPositions[j][0], SinnerPositions[j][1]);
+                C2D_DrawSprite(&SinnerSpr[j].CombatSpr[SinnerSpr[j].Idle[0] + FrameIndexSin[j]].spr);
+            }
         }
         break;
 

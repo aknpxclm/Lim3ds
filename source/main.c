@@ -328,7 +328,7 @@ switch(MenuPosition){ // In game start
 	break; //Leave combat code zone
 
 	case Dialogue_eg:
-	// Focusing on combat nows
+	// Focusing on combat now
 	C2D_TargetClear(top, C2D_Color32(0xFF, 0xD8, 0xB0, 0x68));
 	C2D_TargetClear(bottom, C2D_Color32(0xFF, 0xD8, 0xB0, 0x68));
 	DialogueLen = dialogueManager(&DialogueLine , DialogueBuff);
@@ -339,7 +339,7 @@ switch(MenuPosition){ // In game start
 }
 	C3D_FrameEnd(0);
 }
-freeSheets(&BossCharInit);
+freeSheets(&IsBoss);
 ExitApp();
 return 0; 
 }
