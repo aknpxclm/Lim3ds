@@ -50,7 +50,7 @@ int initMain_M()
 /// @param screen Enum for what screen the function should render
 /// @param MenuPosition Which menu to render
 /// @param TintBG To check if the background should be tinted
-void drawMain_S(gfxScreen_t screen, u8 MenuPosition, u8 *TintBG)
+void drawMain_S(gfxScreen_t screen, u8 MenuPosition, bool *TintBG)
 {
     switch(screen)
     {
@@ -87,7 +87,7 @@ void drawMain_S(gfxScreen_t screen, u8 MenuPosition, u8 *TintBG)
 /// @param MainSubPos 
 /// @param TintBG Flags if the BG should be tinted
 /// @param BossCharInit Flags if a boss stage is being selected
-void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *MenuPos, u8 *MainSubPos, u8 *TintBG, u8 *BossCharInit)
+void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *MenuPos, u8 *MainSubPos, bool *TintBG, bool *BossCharInit)
 {
     static bool UserInDeepSelect = false;
     static u8 CursorPos = 0;
@@ -135,10 +135,8 @@ void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *Menu
             if(kUp & KEY_X)
             {
                 Sinner[CursorPos].Char_ID = IdToload; //set Identity id num
-                charIdPath(IdToload, LoadPath);
-                loadSinInfo(SkillBuf, LoadPath);
-                passInSkillInfo(Sinner[CursorPos].Skill, SkillBuf);
-                loadSinnerSheet(CursorPos, IdToload);
+                //new id info loading to be reworked on
+                addSinnersheets(CursorPos, IdToload);
                 IdToload = 0;
             }
         }
@@ -162,8 +160,9 @@ void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *Menu
                         break;
 
                         case 1:
-                        setUpBoss(Enemy, *BossCharInit);
-                        initEnemySheets();
+                        setUpBoss(Enemy, BossCharInit);
+                        allocEnemysheets(BossCharInit);
+                        addEnemysheets(BossCharInit);
                         *MenuPos = CombatMen;
                         freeMain_M();
                         break;
@@ -183,7 +182,7 @@ void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *Menu
         break;
     }
 }
-
+/*
 /// @brief Frees the menu spritesheet
 void freeMain_M()
 {
@@ -193,5 +192,7 @@ void freeMain_M()
     LoadPath = NULL;
     SkillBuf = NULL;
 }
+*/
+
 
 

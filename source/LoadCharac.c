@@ -39,40 +39,11 @@ char *allocPathBuf()
     return Path;
 }
 
-/// @brief Finds and adds the Id path for loading its skill info
-/// @param SinId Id to load the info of
-/// @param Path String path to add the location of the Id file onto
-void charIdPath(u16 SinId, char *Path)
-{
-    if(SinId == 0) return;
-    Path[BinDirLen + 1] = '\0'; //ignore previous path -> "romfs:/LimChars/\0....."
-    switch(SinId) //add path to Id skill file
-    {
-        case 1:
-        strncat(Path, "romfs:/LimChars/IshCap.bin", MaxLen); 
-        break;
-    }
-}
-
 /// @brief creates a buffer to store SkillInfo data in when reading from a file
 /// @return Pointer to the allocated memory
 SkillInfo *skillInfoBuf()
 {
     return (SkillInfo*)malloc(sizeof(SkillInfo) * Array_Column_Len); //skill struct arrays and extra to store defence skill data
-}
-
-/// @brief Loads
-/// @param Sinners_Skills SkillInfo buffer
-/// @param Path String Path to the file containing Id info
-void loadSinInfo(SkillInfo *Sinners_Skills, char *Path)
-{
-    FILE *SinBin;
-    SinBin = fopen(Path, "rb");
-
-    fread(Sinners_Skills, sizeof(SkillInfo), Array_Column_Len, SinBin); //copy skill numbers for each rank 1 -> 3, and the defence skill from a .bin file
-
-    fclose(SinBin);
-    SinBin = NULL;
 }
 
 /// @brief Copy skill info onto a Sinner SkillInfo struct from an Id

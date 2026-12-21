@@ -144,10 +144,11 @@ u8 MenuPosition = 0;
 u8 MainSubPos = 0;
 u8 InCombatOrGFX = 0; //0: idle animation 1: combat clashing logic, 2: GFX of clashes
 
-u8 TintBG = 0; //check if background should be tinted
-u8 BossCharInit = 0;
 u8 GameErrFlags = 0;
 u8 Flag_t = 0;
+
+bool TintBG = false; //check if background should be tinted
+bool IsBoss = false;
 
 bool PriGivenAlredy[5] = {false, false, false, false, false};
 bool CreatedSkillStores = false;
@@ -194,7 +195,7 @@ switch(MenuPosition){ // In game start
 		C2D_TargetClear(bottom, C2D_Color32f(0.0f, 0.0f, 0.0f, 1.0f)); //Looked at NateXS' pong repo for proper usage of the function
 		C2D_SceneBegin(top);
 		drawMain_S(GFX_TOP, MenuPosition, &TintBG);
-		subMain(kDown, kUp, Sinner, Enemy, &MenuPosition, &MainSubPos, &TintBG, &BossCharInit);
+		subMain(kDown, kUp, Sinner, Enemy, &MenuPosition, &MainSubPos, &TintBG, &IsBoss);
 		lobbyScrollingText(MenuPosition, &MainSubPos, &Time_T[Input]);
 		C2D_SceneBegin(bottom);
 		drawMain_S(GFX_BOTTOM, MenuPosition, &TintBG);
@@ -279,7 +280,7 @@ switch(MenuPosition){ // In game start
 			//This clash system may be redone to support gfx when clashing (not the parameters)
 			if(Sinner[CurrentSinner].SlotParams.IsClashing == true && Sinner[CurrentSinner].SlotParams.IsUnclashed == false)
 			{ //Enemy and sinner clash skills, returns the amount of clashes between the skills
-				if(BossCharInit) Clashes = clashingAtk(&Sinner[CurrentSinner], &Enemy[Sinner[CurrentSinner].SlotParams.SkillClashing], &Enemy[0].Health, &Enemy[0].Sanity);
+				if(IsBoss) Clashes = clashingAtk(&Sinner[CurrentSinner], &Enemy[Sinner[CurrentSinner].SlotParams.SkillClashing], &Enemy[0].Health, &Enemy[0].Sanity);
 				else Clashes = clashingAtk(&Sinner[CurrentSinner], &Enemy[Sinner[CurrentSinner].SlotParams.SkillClashing], &Enemy[CurrentSinner].Health, &Enemy[CurrentSinner].Sanity);
 			}
 			else if(Sinner[CurrentSinner].SlotParams.IsUnclashed == true && Sinner[CurrentSinner].SlotParams.IsClashing == false)
@@ -288,7 +289,7 @@ switch(MenuPosition){ // In game start
 			}
 			else
 			{ //Sinner is going to attack unopposed
-				if(BossCharInit) unopposedAtk(&Sinner[CurrentSinner], &Enemy[CurrentSinner]);
+				if(IsBoss) unopposedAtk(&Sinner[CurrentSinner], &Enemy[CurrentSinner]);
 				else unopposedAtk(&Sinner[CurrentSinner], &Enemy[Sinner[CurrentSinner].SlotParams.SkillClashing]);
 			}
 		}
@@ -304,7 +305,7 @@ switch(MenuPosition){ // In game start
 
 	C2D_SceneBegin(bottom);
 	sinnerTex(Sinner);
-	enemyTex(&BossCharInit, Enemy);
+	enemyTex(&IsBoss, Enemy);
 	turnStartErrResponce(&Flag_t, &Time_T[TextScroll]);
 	
 	if(Enemy[4].Health < 0)
@@ -327,6 +328,7 @@ switch(MenuPosition){ // In game start
 	break; //Leave combat code zone
 
 	case Dialogue_eg:
+	// Focusing on combat nows
 	C2D_TargetClear(top, C2D_Color32(0xFF, 0xD8, 0xB0, 0x68));
 	C2D_TargetClear(bottom, C2D_Color32(0xFF, 0xD8, 0xB0, 0x68));
 	DialogueLen = dialogueManager(&DialogueLine , DialogueBuff);
@@ -337,7 +339,7 @@ switch(MenuPosition){ // In game start
 }
 	C3D_FrameEnd(0);
 }
-freeSpriteSheets_Combat(&BossCharInit);
+freeSheets(&BossCharInit);
 ExitApp();
 return 0; 
 }

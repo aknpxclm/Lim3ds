@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
-#include <sys/stat.h>
+#include <stdbool.h>
 #include <time.h>
 #include "Sinner_Enemy_defin.h"
 #include "c2d/text.h"
@@ -44,24 +44,23 @@ void sinnerTex(Characters Sinner[])
 /// @brief Renders the enemy health and sanity to the bottom screen
 /// @param BossOrRegular Check to render a just a boss or a group
 /// @param Enemy Enemy info
-void enemyTex(u8 *BossOrRegular, Characters Enemy[])
+void enemyTex(bool *IsBoss, Characters Enemy[])
 {
     C2D_TextBufClear(dynamBuf);
     char EnemyBuf[256];
     C2D_Text EnDynamTex;
 
-    switch(*BossOrRegular)
+    if(*IsBoss == false)
     {
-        case 0: //reg
         snprintf(EnemyBuf, sizeof(EnemyBuf), "Health: %.1f %.1f %.1f %.1f %.1f\nSanity: %d  %d  %d  %d  %d", \
         Enemy[0].Health, Enemy[1].Health, Enemy[2].Health, Enemy[3].Health, Enemy[4].Health, \
         Enemy[0].Sanity - 50, Enemy[1].Sanity - 50, Enemy[2].Sanity - 50, Enemy[3].Sanity - 50, Enemy[4].Sanity - 50);
-        break;
-
-        case 1: //boss
-        snprintf(EnemyBuf, sizeof(EnemyBuf), "Health: %.1f Sanity: %d", Enemy[0].Health, Enemy[0].Sanity - 50);
-        break;
     }
+    else
+    {
+        snprintf(EnemyBuf, sizeof(EnemyBuf), "Health: %.1f Sanity: %d", Enemy[0].Health, Enemy[0].Sanity - 50);
+    }
+    
 
     C2D_TextParse(&EnDynamTex, dynamBuf, EnemyBuf);
     C2D_TextOptimize(&EnDynamTex);

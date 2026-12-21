@@ -79,9 +79,9 @@ bool createSkillStores(u8 SkillOptions[][2], u8 BufferSkill[], u8 SkillList[], u
 /// @brief Sets up a boss and thier skills
 /// @param Enskill SkillInfo struct to copy info across
 /// @param IsBoss Bool for if a boss
-void setUpBoss(Characters *Enemy, u8 IsBoss)
+void setUpBoss(Characters *Enemy, bool *IsBoss)
 {
-    if(IsBoss == 1){
+    if(*IsBoss == true){
         int coin = 0;
         int base = 0;
         int coinpow = 0;
