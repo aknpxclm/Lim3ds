@@ -32,7 +32,7 @@ return total;
 /// @return Damage that will be dealt
 u32 damagedealt(Characters *Charac, u16 Clashes)
 {
-return Charac->Skillbase + (Charac->coins * Charac->SkillcoinPow) * (1 + (3 * ((float)Clashes * 0.01))); 
+return (u32)(Charac->Skillbase + (Charac->coins * Charac->SkillcoinPow) * (1 + (3 * ((float)Clashes * 0.01)))); 
 }
 
 /// @brief Amount of damage to deal under the clashable guards damage reduction

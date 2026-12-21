@@ -161,7 +161,6 @@ void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *Menu
 
                         case 1:
                         setUpBoss(Enemy, BossCharInit);
-                        allocEnemysheets(BossCharInit);
                         addEnemysheets(BossCharInit);
                         *MenuPos = CombatMen;
                         freeMain_M();
@@ -182,7 +181,7 @@ void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *Menu
         break;
     }
 }
-/*
+
 /// @brief Frees the menu spritesheet
 void freeMain_M()
 {
@@ -192,7 +191,7 @@ void freeMain_M()
     LoadPath = NULL;
     SkillBuf = NULL;
 }
-*/
+
 
 
 

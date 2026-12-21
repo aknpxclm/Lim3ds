@@ -5,7 +5,7 @@
 
 void loadSinnerSheet(u8 SinnerToloadOn, u8 SinnerSheetId, CharSprites *SinnerSpr)
 {
-    char PathMisc[64];
+    char PathMisc[64]; //idle and misc sprites
     char PathS1[64];
     char PathS2[64];
     char PathS3[64];
@@ -16,22 +16,19 @@ void loadSinnerSheet(u8 SinnerToloadOn, u8 SinnerSheetId, CharSprites *SinnerSpr
         return;
 
         case 1:
-        strncpy(PathMisc, "romfs:/gfx/IshCapMisc.t3x", sizeof(PathMisc));
+        /*strncpy(PathMisc, "romfs:/gfx/IshCapMisc.t3x", sizeof(PathMisc));
         SinnerSpr[SinnerToloadOn].Idle[0] = 4;
         SinnerSpr[SinnerToloadOn].Idle[1] = 15;
-        //SinnerSpr[SinnerToloadOn].Idle[2] = ;
         strncpy(PathS1, "romfs:/gfx/IshCapS1.t3x", sizeof(PathS1));
         SinnerSpr[SinnerToloadOn].SkillOne[0] = 16;
         SinnerSpr[SinnerToloadOn].SkillOne[1] = 28;
-        //SinnerSpr[SinnerToloadOn].SkillOne[2] = ;
         strncpy(PathS2, "romfs:/gfx/IshCapS2.t3x", sizeof(PathS2));
         SinnerSpr[SinnerToloadOn].SkillTwo[0] = 29;
         SinnerSpr[SinnerToloadOn].SkillTwo[1] = 38;
-        //SinnerSpr[SinnerToloadOn].SkillTwo[2] = ;
         strncpy(PathS3, "romfs:/gfx/IshCapS3.t3x", sizeof(PathS3));
         SinnerSpr[SinnerToloadOn].SkillThree[0] = 39;
         SinnerSpr[SinnerToloadOn].SkillThree[1] = 63;
-        //SinnerSpr[SinnerToloadOn].SkillThree[2] = ;
+        */
         break;
     }
     SinnerSpr[SinnerToloadOn].CombatSheetMisc = C2D_SpriteSheetLoad(PathMisc); 

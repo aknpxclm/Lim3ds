@@ -23,7 +23,7 @@ typedef struct
     C2D_SpriteSheet CombatSheetS1;
     C2D_SpriteSheet CombatSheetS2;
     C2D_SpriteSheet CombatSheetS3;
-    Sprite CombatSpr[70];
+    Sprite CombatSpr[90];
     TotalFrameSin Frame;
     u8 MiscSpritesEnd;
     //[0] : start of animiation, [1] : end of animation, [2] : delay between frames <- To be added if needed

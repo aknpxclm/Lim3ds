@@ -7,6 +7,6 @@
 char *allocPathBuf();
 SkillInfo *skillInfoBuf();
 
-//void freeSkillFileInfo(char *Path, SkillInfo *SkillBuf);
+void freeSkillFileInfo(char *Path, SkillInfo *SkillBuf);
 
 #endif
