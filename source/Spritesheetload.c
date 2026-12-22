@@ -1,44 +1,59 @@
 #include <citro2d.h>
 #include <stdbool.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include "3ds/services/fs.h"
+#include "3ds/svc.h"
+#include "CharacterLoad.h"
+#include "cJSON.h"
 #include "Spritesheetload.h"
+
+static char paths[32][32] = {{NULL}, {"IshCap.json"}};
 
 void loadSinnerSheet(u8 SinnerToloadOn, u8 SinnerSheetId, CharSprites *SinnerSpr)
 {
-    char PathMisc[64]; //idle and misc sprites
-    char PathS1[64];
-    char PathS2[64];
-    char PathS3[64];
+    char root[64] = "romfs:/IDs/";
+    char sheet[64] = "romfs:/gfx/";
+    char sheetpaths[4][64];
+    char file[2048];
 
-    switch(SinnerSheetId)
-    {
-        case 0:
-        return;
+    strncat(root, paths[SinnerSheetId], sizeof(root) - 1);
+    
+    FILE *characterfile = fopen(root, "r");
+    fread(file, sizeof(char), sizeof(file) - 1, characterfile);
+    fclose(characterfile);
 
-        case 1:
-        /*strncpy(PathMisc, "romfs:/gfx/IshCapMisc.t3x", sizeof(PathMisc));
-        SinnerSpr[SinnerToloadOn].Idle[0] = 4;
-        SinnerSpr[SinnerToloadOn].Idle[1] = 15;
-        strncpy(PathS1, "romfs:/gfx/IshCapS1.t3x", sizeof(PathS1));
-        SinnerSpr[SinnerToloadOn].SkillOne[0] = 16;
-        SinnerSpr[SinnerToloadOn].SkillOne[1] = 28;
-        strncpy(PathS2, "romfs:/gfx/IshCapS2.t3x", sizeof(PathS2));
-        SinnerSpr[SinnerToloadOn].SkillTwo[0] = 29;
-        SinnerSpr[SinnerToloadOn].SkillTwo[1] = 38;
-        strncpy(PathS3, "romfs:/gfx/IshCapS3.t3x", sizeof(PathS3));
-        SinnerSpr[SinnerToloadOn].SkillThree[0] = 39;
-        SinnerSpr[SinnerToloadOn].SkillThree[1] = 63;
-        */
-        break;
-    }
-    SinnerSpr[SinnerToloadOn].CombatSheetMisc = C2D_SpriteSheetLoad(PathMisc); 
+    cJSON *base = cJSON_Parse(file);
+
+    cJSON *misc = cJSON_GetObjectItem(base, "miscsheet");
+    strncpy(sheetpaths[0], sheet, sizeof(sheetpaths[0]));
+    strncat(sheetpaths[0], misc->valuestring, sizeof(sheetpaths[0]));
+
+    SinnerSpr[SinnerToloadOn].CombatSheetMisc = C2D_SpriteSheetLoad(sheetpaths[0]); 
         if(!SinnerSpr[SinnerToloadOn].CombatSheetMisc) svcBreak(USERBREAK_PANIC);
-    SinnerSpr[SinnerToloadOn].CombatSheetS1 = C2D_SpriteSheetLoad(PathS1);
+
+    cJSON *skillarr = cJSON_GetObjectItem(base, "skill");
+    
+    for(u8 i = 0; i < 3; i++)
+    {
+        cJSON *skillsheets = cJSON_GetArrayItem(skillarr, i);
+        cJSON *storedpath = cJSON_GetObjectItem(skillsheets, "sheet");
+
+        strncpy(sheetpaths[i + 1], sheet, sizeof(sheetpaths[0]));
+        strncat(sheetpaths[i + 1], storedpath->valuestring, sizeof(sheetpaths[0]));
+    }
+
+    SinnerSpr[SinnerToloadOn].CombatSheetS1 = C2D_SpriteSheetLoad(sheetpaths[1]);
         if(!SinnerSpr[SinnerToloadOn].CombatSheetS1) svcBreak(USERBREAK_PANIC);
-    SinnerSpr[SinnerToloadOn].CombatSheetS2 = C2D_SpriteSheetLoad(PathS2);
+    
+    SinnerSpr[SinnerToloadOn].CombatSheetS2 = C2D_SpriteSheetLoad(sheetpaths[2]);
         if(!SinnerSpr[SinnerToloadOn].CombatSheetS2) svcBreak(USERBREAK_PANIC);
-    SinnerSpr[SinnerToloadOn].CombatSheetS3 = C2D_SpriteSheetLoad(PathS3);
+    
+    SinnerSpr[SinnerToloadOn].CombatSheetS3 = C2D_SpriteSheetLoad(sheetpaths[3]);
         if(!SinnerSpr[SinnerToloadOn].CombatSheetS3) svcBreak(USERBREAK_PANIC);
+
+    cJSON_Delete(base);
 }
 
 void loadEnemySheets(bool *IsBoss, CharSprites *EnemySpr)

@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "Sinner_Enemy_defin.h"
-#include "LoadCharac.h"
 #include "Spritesheetload.h"
 #include "CombatRen.h"
 

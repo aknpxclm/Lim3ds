@@ -6,12 +6,12 @@
 #include "Sinner_Enemy_defin.h"
 #include "UserDeny.h"
 #include "Skill.h"
-#include "LoadCharac.h"
 #include "CombatFunctions.h"
 #include "SlotSelect.h"
 #include "LobbyRend.h"
 #include "Text.h"
 #include "CombatRen.h"
+#include "CharacterLoad.h"
 
 #define NOTSELECTED 9U
 
@@ -38,7 +38,6 @@ createTexBuf();
 
 Characters Sinner[5];
 Characters Enemy[5];
-
 
 Sinner[0] = (Characters) {
 	.Skill = {{2, 4, 4}, {3, 4, 4}, {4, 4, 3}, {0, 10, 4}},

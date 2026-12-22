@@ -4,8 +4,8 @@
 #include <time.h>
 #include "Sinner_Enemy_defin.h"
 #include "CombatFunctions.h"
-#include "LoadCharac.h"
 #include "CombatRen.h"
+#include "CharacterLoad.h"
 #include "LobbyRend.h"
 
 //max sprites is 768
@@ -14,9 +14,6 @@ static C2D_SpriteSheet menuSpriteSheet;
 static Sprite MenuSprites[20];
 
 static C2D_ImageTint DarkenBGtint;
-
-static char *LoadPath = NULL;
-static SkillInfo *SkillBuf = NULL;
 
 /// @brief Initialises the Menu sprites from a spritesheet and tints for the background
 int initMain_M()
@@ -38,10 +35,6 @@ int initMain_M()
         C2D_SpriteSetScale(&Menusprite->spr, 1/*X scale*/, 1/*Y scale*/);
     }
     C2D_SpriteSetPos(&MenuSprites[LobbyBot].spr, -10, 20); //set bottom lobby png pos
-
-    LoadPath = allocPathBuf();
-    SkillBuf = skillInfoBuf();
-    if(LoadPath == NULL || SkillBuf == NULL) return 1;
     
     return 0;
 }
@@ -135,7 +128,8 @@ void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *Menu
             if(kUp & KEY_X)
             {
                 Sinner[CursorPos].Char_ID = IdToload; //set Identity id num
-                //new id info loading to be reworked on
+                
+                parseCharacter(IdToload, &Sinner[CursorPos]);
                 addSinnersheets(CursorPos, IdToload);
                 IdToload = 0;
             }
@@ -186,10 +180,7 @@ void subMain(u32 kDown, u32 kUp, Characters *Sinner, Characters *Enemy ,u8 *Menu
 void freeMain_M()
 {
     C2D_SpriteSheetFree(menuSpriteSheet);
-    if(LoadPath != NULL || SkillBuf != NULL) freeSkillFileInfo(LoadPath, SkillBuf);
-
-    LoadPath = NULL;
-    SkillBuf = NULL;
+    //if(LoadPath != NULL || SkillBuf != NULL) 
 }
 
 

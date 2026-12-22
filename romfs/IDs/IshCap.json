@@ -1,0 +1,47 @@
+{
+    "id": 1,
+    "health": 218,
+    "statuses": [1, 2, 6],
+    "__comment": "flags below are for character gimmiks using individual bits",
+    "flags": 15,
+    "miscsheet": "IshCapMisc.t3x",
+    "skill":
+    [
+        {
+            "s1":
+            {
+                "sheet": "IshCapS1.t3x",
+                "coins": 2,
+                "base": 4,
+                "power": 4
+            }
+        },
+        {
+            "s2":
+            {
+                "sheet": "IshCapS2.t3x",
+                "coins":3,
+                "base": 4,
+                "power": 4
+            }
+        },
+        {
+            "s3":
+            {
+                "sheet": "IshCapS3.t3x",
+                "coins": 4,
+                "base": 4,
+                "power": 3,
+                "finalcoininfo": [14, 100]
+            }
+        },
+        {
+            "defence":
+            {
+                "coins": 4,
+                "base": 10,
+                "type": 0
+            }
+        }
+    ]
+}
